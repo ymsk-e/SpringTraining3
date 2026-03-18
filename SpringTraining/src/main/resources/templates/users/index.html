@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ユーザー一覧</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+
+</head>
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+<body>
+    <h2>ユーザ一覧</h2>
+
+    <div class="right-ctrl-area">
+        <a th:href="@{/users/create}">新規登録</a>
+    </div>
+    <table border="1">
+        <thead>
+            <tr>
+                <th></th>
+                <th>ログインID</th>
+                <th>氏名</th>
+                <th>支店</th>
+                <th>部署</th>
+                <th>状態</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="user : ${users}">
+                <td>
+                    <a th:href="@{/users/edit/{id}(id=${user.id})}">編集</a>
+                </td>
+                <td th:text="${user.loginId}"></td>
+                <td th:text="${user.name}"></td>
+                <td th:text="${user.branchName}"></td>
+                <td th:text="${user.departmentName}"></td>
+
+                <td>
+                    <span class="badge" th:text="${user.active} ? '稼働中' : '停止中'"
+                        th:classappend="${user.active} ? ' badge-active' : ' badge-stopped'"></span>
+
+                    <input type="button" class="toggle-btn" th:data-id="${user.id}"
+                        th:value="${user.active} ? '停止' : '復活'" />
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script th:src="@{/js/script2.js}"></script>
+</body>
+
+</html>
